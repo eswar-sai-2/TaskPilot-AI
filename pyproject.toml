@@ -1,0 +1,41 @@
+[project]
+name = "taskpilot-ai"
+version = "1.0.0"
+requires-python = ">=3.12"
+authors = [
+    { name = "Sai eswar", email = "eswars106@gmail.com" }
+]
+dependencies = [
+    "flet",
+    "httpx2",
+    "flet-secure-storage"
+]
+description = "A mobile-first productivity assistant with Supabase authentication and AI-powered planning."
+
+[dependency-groups]
+dev = [
+    "flet-cli",
+    "flet-desktop",
+    "flet-web"
+]
+
+[tool.flet.metadata]
+title = "TaskPilot AI"
+
+[tool.flet]
+org = "dev.flet"
+company = "Sai eswar"
+copyright = "Copyright (C) 2026 by Sai eswar"
+icon_background = "#121B2C"
+product = "TaskPilot AI"
+
+[tool.flet.splash]
+color = "#121B2C"
+dark_color = "#121B2C"
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.android]
+bundle_id = "dev.eswars.taskpilot"
+adaptive_icon_background = "#121B2C"

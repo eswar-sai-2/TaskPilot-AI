@@ -1,0 +1,35 @@
+name: Deploy TaskPilot AI Edge Function
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-taskpilot-ai
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy function code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Deploy taskpilot-ai
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${SUPABASE_ACCESS_TOKEN:?Add SUPABASE_ACCESS_TOKEN as a GitHub Actions secret}"
+          : "${SUPABASE_PROJECT_REF:?Add SUPABASE_PROJECT_REF as a GitHub Actions variable}"
+          supabase functions deploy taskpilot-ai --project-ref "$SUPABASE_PROJECT_REF"
